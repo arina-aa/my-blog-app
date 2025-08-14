@@ -1,0 +1,261 @@
+.author-page {
+  max-width: 800px;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  margin: auto;
+  top: 0;
+  position: relative;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.back-to-main {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  z-index: 10;
+  padding: 20px 50px;
+}
+
+.back-to-main a {
+  text-decoration: none;
+  font-size: 18px;
+  text-align: left;
+}
+
+.divider {
+  border-bottom: 2px solid #333;
+  margin-top: 10px;
+}
+
+/* Шапка с блогом слева и кнопкой справа */
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 60px 0px 20px;
+}
+
+.header-left {
+  flex: 1;
+  text-align: left;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: lighter;
+}
+
+.header-left p {
+  margin: 5px 0;
+    font-size: 20px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.add-post-button {
+  padding: 10px 16px;
+  background-color: #4caf50;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.add-post-button:hover {
+  background-color: #45a049;
+}
+
+/* Основное содержимое */
+.content {
+  width: 100%;
+}
+
+.header-posts{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  position: relative;
+  max-width: 800px;
+  width: 100%;
+}
+
+.header-posts h2{
+    margin: 10px;
+}
+
+.post-count{
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.posts-list {
+  width: 100%;
+  max-width: 800px;
+  margin-top: 5px;
+}
+ 
+.post-item {
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; 
+  width: 100%;
+  position: relative;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; 
+  flex-wrap: wrap; 
+  /* gap: 10px; */
+}
+
+.post-title-link h3{
+  font-size: 22px;
+  text-align: left;
+  color: #1a73e8;
+  text-decoration: none;
+  font-weight: bold;
+  flex: 1;
+  min-width: 150px; 
+  margin: 5px auto;
+}
+
+.post-title-link:hover {
+  text-decoration: underline;
+}
+
+.post-date {
+  font-weight: bold;
+  color: #555;
+  font-size: 14px;
+  white-space: nowrap; 
+  flex-shrink: 0;
+}
+
+
+.post-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%; 
+  gap: 4px;
+}
+
+.post-details p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  width: 100%; 
+}
+
+.post-item hr {
+  margin: 10px -15px 0;
+  border: 0;
+  border-top: 1px solid #ddd;
+  width: calc(100% + 30px);
+  margin-left: -15px;
+}
+
+@media (max-width: 767px) {
+  .author-page{
+    max-width: 650px;
+    padding: 10px 20px;
+  }
+
+  .header-left p {
+    font-size: 16px;
+  }
+
+  .header-left h1 {
+    font-size: 16px;
+  }
+
+  .post-header {
+    flex-direction: row;
+  }
+
+  .add-post-button {
+    padding: 10px 10px;
+    font-weight: lighter;
+  }
+
+  .header-posts h2{
+    font-size: 20px;
+  }
+
+  .post-title-link h3{
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .author-page{
+    max-width: 400px;
+    padding: 5px 10px;
+  }
+
+  .back-to-main p{
+    font-size: 14px;
+  }
+
+  .header{
+    padding: 50px 10px 20px;
+  }
+
+  .header-left p {
+    font-size: 14px;
+  }
+
+  .header-left h1 {
+    font-size: 14px;
+  }
+
+  .add-post-button {
+    padding: 10px 10px;
+    font-weight: lighter;
+    font-size: 12px;
+  }
+
+  .header-posts h2{
+    font-size: 16px;
+  }
+
+  .post-title-link h3{
+    font-size: 16px;
+  }
+
+  .post-item{
+    gap: 5px;
+  }
+}
+
+@media (orientation: landscape) and (max-height:500px) {
+    .back-to-main {
+      padding: 10px 50px 0px;
+    }
+
+    .back-to-main a {
+      font-size: 14px;
+    }
+}
