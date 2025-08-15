@@ -19,29 +19,61 @@ if (!API_USERNAME || !API_PASSWORD) {
   process.exit(1);
 }
 
-app.post('/api/login', async (req, res) => {
+app.post('/auth/login', async (req, res) => {
   try {
     const url = `http://91.220.155.234:8080/FrontTestingService-auth/login?username=${API_USERNAME}&password=${API_PASSWORD}`;
+    
     const response = await fetch(url, {
       method: 'POST',
-      credentials: 'include' 
+      redirect: 'manual', 
     });
 
-    if (response.ok) {
-      res.json({ success: true, message: 'Вход выполнен' });
-    } else {
-      const errorText = await response.text();
-      res.status(401).json({ success: false, error: errorText });
+    const setCookie = response.headers.get('set-cookie');
+    if (setCookie) {
+      res.setHeader('Set-Cookie', setCookie);
     }
+
+    const data = await response.text();
+    res.status(response.status).send(data);
+
   } catch (err) {
-    console.error('Ошибка при запросе к API:', err);
-    res.status(500).json({ 
-      error: 'Серверная ошибка', 
-      details: err.message,
-      stack: process.env.NODE_ENV === 'development' ? err.stack : undefined
-    });
+    console.error('Ошибка логина:', err);
+    res.status(500).json({ error: err.message });
   }
 });
+
+async function proxyRequest(req, res, targetBase) {
+  try {
+    const url = targetBase + req.originalUrl.replace(/^\/(api|auth)/, '');
+    
+    const fetchOptions = {
+      method: req.method,
+      headers: { ...req.headers },
+      body: req.method !== 'GET' && req.method !== 'HEAD' ? JSON.stringify(req.body) : undefined
+    };
+
+    delete fetchOptions.headers.host;
+    delete fetchOptions.headers.origin;
+
+    const response = await fetch(url, fetchOptions);
+
+    const setCookie = response.headers.get('set-cookie');
+    if (setCookie) {
+      res.setHeader('Set-Cookie', setCookie);
+    }
+
+    const data = await response.text();
+    res.status(response.status).send(data);
+
+  } catch (err) {
+    console.error('Ошибка проксирования:', err);
+    res.status(500).json({ error: err.message });
+  }
+}
+
+app.use('/api', (req, res) => proxyRequest(req, res, 'http://91.220.155.234:8080/FrontTestingService-back'));
+
+app.use('/auth', (req, res) => proxyRequest(req, res, 'http://91.220.155.234:8080/FrontTestingService-auth'));
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {

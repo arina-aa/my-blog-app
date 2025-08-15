@@ -8,20 +8,22 @@ export default defineConfig({
     proxy: {
       // Основной API
       '/api': {
-        target: 'http://91.220.155.234:8080/FrontTestingService-back/',
+        // target: 'http://91.220.155.234:8080/FrontTestingService-back/',
+        target: 'http://localhost:3001',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
-        onProxyReq: (proxyReq, req, res) => {
-          console.log('Прокси: ', req.method, req.url, '→', proxyReq.getHeader('host'));
-        },
-        onProxyRes: (proxyRes, req, res) => {
-          console.log('Ответ от сервера:', proxyRes.statusCode, req.url);
-        }
+        // rewrite: (path) => path.replace(/^\/api/, ''),
+        // onProxyReq: (proxyReq, req, res) => {
+        //   console.log('Прокси: ', req.method, req.url, '→', proxyReq.getHeader('host'));
+        // },
+        // onProxyRes: (proxyRes, req, res) => {
+        //   console.log('Ответ от сервера:', proxyRes.statusCode, req.url);
+        // }
       },
       '/auth': {
-        target: 'http://91.220.155.234:8080/FrontTestingService-auth/',
+        // target: 'http://91.220.155.234:8080/FrontTestingService-auth/',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/auth/, '')
+        target: 'http://localhost:3001',
+        // rewrite: (path) => path.replace(/^\/auth/, '')
       }
     }
   }
